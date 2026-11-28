@@ -1472,8 +1472,8 @@ class TropicalWeatherCard extends HTMLElement {
       if (window.ResizeObserver) {
         this._ro = new ResizeObserver((en) => { const w = en[0].contentRect.width; const b = this._colsFor(w); this._cw = w; if (b !== this._colsNow) this._render(); });
         this._ro.observe(this._root.content);
-        this._ro2 = new ResizeObserver(() => { const wide = (this.clientWidth || 0) >= (num(this._config.wide_layout) || 1e9); if (wide !== this._root.card.classList.contains("wide")) this._render(); });
-        this._ro2.observe(this);
+        this._ro2 = new ResizeObserver(() => { const wide = (this._root.card.clientWidth || 0) >= (num(this._config.wide_layout) || 1e9); if (wide !== this._root.card.classList.contains("wide")) this._render(); });
+        this._ro2.observe(this._root.card);
       }
       this._root.content.addEventListener("click", (e) => {
         const b = e.target.closest("button[data-tab]"); if (b) { this._tab = b.dataset.tab; this._render(); this._armReset(); return; }
@@ -1530,7 +1530,7 @@ class TropicalWeatherCard extends HTMLElement {
 `;
     this._root.side.innerHTML = `<div class="tabs">${tabs.map(([k, l]) => `<button data-tab="${k}" class="${this._tab === k ? "on" : ""}">${l}</button>`).join("")}</div>
       <div class="body">${body}</div>`;
-    this._root.card.classList.toggle("wide", (this.clientWidth || 0) >= (num(c.wide_layout) || 1e9));
+    this._root.card.classList.toggle("wide", (this._root.card.clientWidth || 0) >= (num(c.wide_layout) || 1e9));
     const emb = this._tab === "radar" || /^x\d+$/.test(this._tab);
     this._root.radar.style.display = emb ? "block" : "none";
     for (const el of this._root.radar.children) el.style.display = el.dataset.k === this._tab ? "" : "none";
@@ -1719,4 +1719,4 @@ const US_STYLES = `
 if (!customElements.get("tropical-weather-card-us")) customElements.define("tropical-weather-card-us", TropicalWeatherCard);
 window.customCards = window.customCards || [];
 window.customCards.push({ type: "tropical-weather-card-us", name: "Tropical Weather Card (US / wall panel)", description: "Fork of mb26-dev/ha-tropical-weather with imperial units, NWS Alerts, NOAA Tides, Hurricane Tracker and extra embedded tabs", preview: false });
-console.info(`%c TROPICAL-WEATHER-CARD-US %c v${TWC_VERSION}-us1 `, "background:#d4af37;color:#000;font-weight:700", "background:#141416;color:#d4af37");
+console.info(`%c TROPICAL-WEATHER-CARD-US %c v${TWC_VERSION}-us2 `, "background:#d4af37;color:#000;font-weight:700", "background:#141416;color:#d4af37");

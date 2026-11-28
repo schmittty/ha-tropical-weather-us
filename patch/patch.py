@@ -293,7 +293,7 @@ rep(
     '''`;
     this._root.side.innerHTML = `<div class="tabs">${tabs.map(([k, l]) => `<button data-tab="${k}" class="${this._tab === k ? "on" : ""}">${l}</button>`).join("")}</div>
       <div class="body">${body}</div>`;
-    this._root.card.classList.toggle("wide", (this.clientWidth || 0) >= (num(c.wide_layout) || 1e9));''',
+    this._root.card.classList.toggle("wide", (this._root.card.clientWidth || 0) >= (num(c.wide_layout) || 1e9));''',
 )
 # units mode is decided per render
 rep(
@@ -303,7 +303,7 @@ rep(
 # re-render when the card width crosses the wide threshold
 rep(
     "this._ro = new ResizeObserver((en) => { const w = en[0].contentRect.width; const b = this._colsFor(w); this._cw = w; if (b !== this._colsNow) this._render(); });\n        this._ro.observe(this._root.content);",
-    "this._ro = new ResizeObserver((en) => { const w = en[0].contentRect.width; const b = this._colsFor(w); this._cw = w; if (b !== this._colsNow) this._render(); });\n        this._ro.observe(this._root.content);\n        this._ro2 = new ResizeObserver(() => { const wide = (this.clientWidth || 0) >= (num(this._config.wide_layout) || 1e9); if (wide !== this._root.card.classList.contains(\"wide\")) this._render(); });\n        this._ro2.observe(this);",
+    "this._ro = new ResizeObserver((en) => { const w = en[0].contentRect.width; const b = this._colsFor(w); this._cw = w; if (b !== this._colsNow) this._render(); });\n        this._ro.observe(this._root.content);\n        this._ro2 = new ResizeObserver(() => { const wide = (this._root.card.clientWidth || 0) >= (num(this._config.wide_layout) || 1e9); if (wide !== this._root.card.classList.contains(\"wide\")) this._render(); });\n        this._ro2.observe(this._root.card);",
 )
 
 # ---------------------------------------------------------------- registration under a new name
@@ -311,7 +311,7 @@ rep(
     'customElements.define("tropical-weather-card", TropicalWeatherCard);\nwindow.customCards = window.customCards || [];\nwindow.customCards.push({ type: "tropical-weather-card", name: "Tropical Weather Card", description: "A weather card built for the tropics: heat index, rain outlook, thunderstorm tracking, tides and day planning in 19 languages", preview: true });',
     'const US_STYLES = `\n  ha-card.wide .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, var(--twc-right, 1.15fr)); align-items: start; }\n  ha-card.wide .rcol { border-left: 1px solid rgba(255,255,255,.06); min-height: 100%; }\n  .tabs { flex-wrap: wrap; }\n`;\nif (!customElements.get("tropical-weather-card-us")) customElements.define("tropical-weather-card-us", TropicalWeatherCard);\nwindow.customCards = window.customCards || [];\nwindow.customCards.push({ type: "tropical-weather-card-us", name: "Tropical Weather Card (US / wall panel)", description: "Fork of mb26-dev/ha-tropical-weather with imperial units, NWS Alerts, NOAA Tides, Hurricane Tracker and extra embedded tabs", preview: false });',
 )
-rep("console.info(`%c TROPICAL-WEATHER-CARD %c v${TWC_VERSION} `", "console.info(`%c TROPICAL-WEATHER-CARD-US %c v${TWC_VERSION}-us1 `")
+rep("console.info(`%c TROPICAL-WEATHER-CARD %c v${TWC_VERSION} `", "console.info(`%c TROPICAL-WEATHER-CARD-US %c v${TWC_VERSION}-us2 `")
 
 i18n = (UP / "src/i18n.js").read_text(encoding="utf-8") + "\n" + (UP / "src/tile_icons.js").read_text(encoding="utf-8")
 out = Path(__file__).resolve().parent.parent / "dist/tropical-weather-card-us.js"
