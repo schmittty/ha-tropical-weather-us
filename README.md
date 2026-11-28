@@ -46,4 +46,4 @@ git clone --branch vX.Y.Z https://github.com/mb26-dev/ha-tropical-weather ../ha-
 python3 patch/patch.py ../ha-tropical-weather
 ```
 
-Every replacement must match exactly once, so a changed upstream line stops the build instead of producing a broken card. Current base: **v1.5.6**.
+Every replacement must match exactly once, so a changed upstream line stops the build instead of producing a broken card. Current base: **v1.5.6** (fork build us2).
